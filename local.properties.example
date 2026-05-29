@@ -1,0 +1,8 @@
+# Copy this file to local.properties for local development.
+# Do not commit local.properties; it may contain machine-specific paths and secrets.
+
+# Optional: Android SDK path for local builds.
+# sdk.dir=/path/to/android-sdk
+
+# Optional: Google Maps API key used by AndroidManifest.xml.
+# MARYAM_MAPS_API_KEY=your-google-maps-api-key

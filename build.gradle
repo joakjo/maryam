@@ -1,29 +1,44 @@
-buildscript {
-    repositories {
-        jcenter()
-    }
-
-    dependencies {
-        classpath 'com.android.tools.build:gradle:1.1.3'
-    }
+plugins {
+    id 'com.android.application' version '8.7.3' apply false
 }
 
-apply plugin: 'com.android.application'
-
-dependencies {
-    compile fileTree(dir: 'src/main/java/libs', include: '*.jar')
-}
+plugins.apply('com.android.application')
 
 android {
-    compileSdkVersion 22
-    buildToolsVersion "22.0.1"
-    
+    namespace 'se.su.dsv.maryam'
+    compileSdk 35
+
     defaultConfig {
-        minSdkVersion 8
-        targetSdkVersion 22
+        applicationId 'se.su.dsv.maryam'
+        minSdk 23
+        targetSdk 35
+        versionCode 4
+        versionName '1.4'
+        manifestPlaceholders = [
+            mapsApiKey: project.findProperty('MARYAM_MAPS_API_KEY') ?: ''
+        ]
     }
 
-    lintOptions {
+    // The legacy backend client still imports Apache HTTP classes. Keep the
+    // platform-provided compatibility library until that client is replaced.
+    useLibrary 'org.apache.http.legacy'
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
         abortOnError false
     }
+}
+
+dependencies {
+    implementation files('src/main/java/libs/android-support-v4.jar')
+    implementation files('src/main/java/libs/dd-plist.jar')
+
+    // Keep the legacy Play Services API available at compile time without
+    // forcing modern D8 to dex the old monolithic jar. Replacing this with
+    // current Maps/Location artifacts is tracked as follow-up modernization.
+    compileOnly files('src/main/java/libs/google-play-services.jar')
 }
