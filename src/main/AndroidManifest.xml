@@ -1,8 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="se.su.dsv.maryam"
-    android:versionCode="4"
-    android:versionName="1.4" >
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" >
 
     <!-- For maps -->
     <permission
@@ -61,24 +58,12 @@
         </service>
 
 
-<!--         <meta-data -->
-<!--             android:name="com.google.android.maps.v2.API_KEY" -->
-<!--             android:value="AIzaSyAyWxXhxUNyF0f3IV4rGjvXBKw9umHDs18" /> -->
-<!-- Joakims -->
-<!--         <meta-data -->
-<!--             android:name="com.google.android.maps.v2.API_KEY" -->
-<!--             android:value="AIzaSyAq3m2z-zxaA-twYPUC2JA90eSn0_v592A" /> -->
-        
-<!--         live-maryam_en -->
-<!--         <meta-data -->
-<!--             android:name="com.google.android.maps.v2.API_KEY" -->
-<!--             android:value="AIzaSyAjt5_ahI5M_GUl5y7GwMIeur6abF2jjb4" /> -->
-<!--         live-maryam -->
         <meta-data
             android:name="com.google.android.maps.v2.API_KEY"
-            android:value="AIzaSyBRZ2UghzwAaWEFIbIhA9Iw0xz4Gey53OE" />
+            android:value="${mapsApiKey}" />
 <activity
             android:name="se.su.dsv.maryam.PreSplash"
+            android:exported="true"
             android:label="@string/app_name"
             android:screenOrientation="portrait" >
             <intent-filter>
